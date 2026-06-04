@@ -282,9 +282,18 @@ $("#a11yToggle").onclick=function(){ const on=!document.body.classList.contains(
   document.body.classList.toggle("a11y",on); this.setAttribute("aria-pressed",on);
   if(mapObj)setTimeout(()=>mapObj.invalidateSize(),200); };
 
-initHome();
-const h=location.hash.replace("#","");
-if(h==="admin"){ show("admin"); }
-else if(h==="list"){ runFilter(); }
-else { show("home"); }
+async function boot(){
+  if(window.LP_API && LP_API.liveEnabled()){
+    try{
+      const live=await LP_API.load();
+      if(live && live.length){ D.merchants=live; applyReports(); toast("실데이터(조폐공사 OpenAPI) "+live.length+"건 로드"); }
+    }catch(e){ console.error(e); }
+  }
+  initHome();
+  const h=location.hash.replace("#","");
+  if(h==="admin") show("admin");
+  else if(h==="list") runFilter();
+  else show("home");
+}
+boot();
 })();

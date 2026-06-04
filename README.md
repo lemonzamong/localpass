@@ -39,7 +39,18 @@
 - 프레임워크 없는 정적 웹앱(HTML/CSS/JS) → GitHub Pages에서 바로 동작
 - 지도: Leaflet + OpenStreetMap (키 불필요)
 - 데모 데이터: 위 조폐공사 OpenAPI **응답 스키마를 그대로 본뜬** 대전 유성구 일대 합성 데이터(`data/dataset.js`).
-  실제 운영 시 동일 스키마로 조폐공사 OpenAPI 응답을 매핑하여 무수정 대체 가능.
+- **실데이터 연동 코드(`api.js`)**: 조폐공사 odcloud 표준 오픈API를 호출해 가맹점·결제 데이터를 앱 스키마로 매핑하며, 키/엔드포인트가 없거나 호출이 실패하면 데모 데이터로 자동 폴백한다.
+
+### 실데이터 모드로 전환
+
+```js
+// 브라우저 콘솔에서 (data.go.kr에서 발급받은 디코딩 serviceKey 사용)
+localStorage.setItem('lp_serviceKey', '<serviceKey>');
+localStorage.setItem('lp_merchantEndpoint', 'https://api.odcloud.kr/api/15119539/v1/uddi:....');
+localStorage.setItem('lp_paymentEndpoint',  'https://api.odcloud.kr/api/15108292/v1/uddi:....');
+```
+그 뒤 `...github.io/localpass/?live=1` 로 접속하면 실데이터로 동작한다.
+(브라우저 직접호출은 serviceKey 노출·CORS 이슈가 있어, 운영 배포에서는 서버/프록시 경유를 권장한다.)
 
 ## 로컬 실행
 
